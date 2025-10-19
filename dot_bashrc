@@ -1,0 +1,25 @@
+# All the default Omarchy aliases and functions
+# (don't mess with these directly, just overwrite them here!)
+source ~/.local/share/omarchy/default/bash/rc
+
+# Add your own exports, aliases, and functions here.
+#
+# Make an alias for invoking commands you use constantly
+# alias p='python'
+alias q='exit'
+alias starti3='~/starti3.sh'
+alias ll='eza -lha --group-directories-first --icons=auto'
+
+
+# RESERVED FOR i3 Desktop on tt3 #
+# ================================
+if [[ "$(tty)" == "/dev/tty3" || "$XDG_CURRENT_DESKTOP" == "i3" ]]; then
+    export DISPLAY=:2
+    alias chromium='chromium --user-data-dir=${HOME}/.config/chromium-i3'
+    alias ff='firefox --new-instance -P i3 > /dev/null 2>&1 & disown'
+    alias bashrc='nvim ~/.bashrc'
+    alias bashreload='source ~/.bashrc'
+    alias i3config='nvim ~/.config/i3/config'
+    echo "Loaded i3 bashrc settings"
+    echo
+fi
